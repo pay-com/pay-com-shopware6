@@ -1,0 +1,45 @@
+{
+    "name": "pay-com/shopware6-payments",
+    "description": "Pay.com payments for Shopware 6: order-first checkout, cards, wallets, express checkout and saved cards.",
+    "version": "1.0.0",
+    "type": "shopware-platform-plugin",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Pay.com"
+        }
+    ],
+    "require": {
+        "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
+        "ext-json": "*",
+        "ext-sodium": "*",
+        "shopware/core": "~6.6.10 || ~6.7.0"
+    },
+    "suggest": {
+        "shopware/storefront": "The storefront checkout, express buttons, saved cards in the account and the Apple Pay domain file. Headless shops use the Store API routes."
+    },
+    "extra": {
+        "shopware-plugin-class": "PayCom\\Shopware\\PayDotComPayments",
+        "label": {
+            "en-GB": "Pay.com Payments",
+            "de-DE": "Pay.com Payments"
+        },
+        "description": {
+            "en-GB": "Cards, wallets, express checkout and saved cards with Pay.com. The order exists before the payment; only Pay.com's API marks it paid.",
+            "de-DE": "Karten, Wallets, Express-Checkout und gespeicherte Karten mit Pay.com. Die Bestellung entsteht vor der Zahlung; nur die API von Pay.com markiert sie als bezahlt."
+        },
+        "manufacturerLink": {
+            "en-GB": "https://pay.com",
+            "de-DE": "https://pay.com"
+        },
+        "supportLink": {
+            "en-GB": "https://pay.com",
+            "de-DE": "https://pay.com"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "PayCom\\Shopware\\": "src/"
+        }
+    }
+}

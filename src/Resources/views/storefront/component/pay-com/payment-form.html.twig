@@ -1,0 +1,131 @@
+{#
+ # Pay.com's payment form (assets/storefront PayComCheckout) for the Pay.com method picked
+ # (payComOptions.method). The card's: saved cards and card fields, and with the "one option" layout
+ # the list of the other methods and the picked wallet's button; or the Universal drop-in. Each
+ # method's own option: its wallet button, the list of the methods without an option of their own
+ # ("other"), or a line saying where the shopper pays and the method's own inputs (a BLIK code). Card
+ # data only ever goes into Pay.com's frames inside these containers.
+ #
+ # With each method its own option, the card's shows the card only, as WooCommerce's does: a list
+ # there would draw the other methods' radios in the card's option, and the one picked in it would
+ # not be what pays (the card's option pays the card). They are listed under "Other payment methods".
+ #}
+{% block pay_com_payment_form %}
+    {% set payComMethod = payComOptions.method ?: 'card' %}
+    {% set payComSeparate = payComOptions.form == 'fields' and payComOptions.layout == 'separate' %}
+    {% set payComOwnOption = payComSeparate and payComMethod != 'card' %}
+    {# The plugin's copy of commerce-checkout's logos, for the list of methods. #}
+    {% set payComOptions = payComOptions|merge({ logos: asset('bundles/paydotcompayments/logos', 'asset'), messages: {
+        failed: 'payCom.checkout.failed'|trans|striptags,
+        unavailable: 'payCom.checkout.unavailable'|trans|striptags,
+        checkDetails: 'payCom.checkout.checkDetails'|trans|striptags,
+        payAgain: 'payCom.checkout.payAgain'|trans|striptags,
+        card: 'payCom.checkout.card'|trans|striptags,
+        redirectNotice: 'payCom.checkout.redirectNotice'|trans|striptags,
+        number: 'payCom.checkout.cardNumber'|trans|striptags,
+        expiry: 'payCom.checkout.cardExpiry'|trans|striptags,
+        cvv: 'payCom.checkout.cardCvc'|trans|striptags,
+        walletButton: 'payCom.checkout.walletButton'|trans|striptags,
+        walletHint: 'payCom.checkout.walletHint'|trans|striptags,
+        fieldRequired: 'payCom.checkout.fieldRequired'|trans|striptags,
+        fieldInvalid: 'payCom.checkout.fieldInvalid'|trans|striptags,
+        fieldTooShort: 'payCom.checkout.fieldTooShort'|trans|striptags,
+        fieldTooLong: 'payCom.checkout.fieldTooLong'|trans|striptags,
+        fieldTooSmall: 'payCom.checkout.fieldTooSmall'|trans|striptags,
+        fieldTooLarge: 'payCom.checkout.fieldTooLarge'|trans|striptags,
+        fieldChoose: 'payCom.checkout.fieldChoose'|trans|striptags,
+        checkFields: 'payCom.checkout.checkFields'|trans|striptags
+    } }) %}
+    <div class="card checkout-card pay-com-checkout"
+         data-pay-com-checkout="true"
+         data-pay-com-checkout-options="{{ payComOptions|json_encode }}">
+        <div class="card-body">
+            <div class="card-title">{{ 'payCom.checkout.title'|trans|sw_sanitize }}</div>
+
+            {% if payComOptions.savedCards is not empty %}
+                <fieldset class="pay-com-saved-cards mb-3">
+                    <legend class="visually-hidden">{{ 'payCom.checkout.savedCards'|trans|sw_sanitize }}</legend>
+                    {% for card in payComOptions.savedCards %}
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="payComSavedCardChoice"
+                                   id="pay-com-saved-{{ card.id }}" value="{{ card.id }}"{% if loop.first %} checked{% endif %}>
+                            <label class="form-check-label" for="pay-com-saved-{{ card.id }}">
+                                {{ card.brand|capitalize }} •••• {{ card.last4 }}
+                                {% if card.expMonth and card.expYear %}({{ '%02d'|format(card.expMonth) }}/{{ card.expYear }}){% endif %}
+                            </label>
+                        </div>
+                    {% endfor %}
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="payComSavedCardChoice" id="pay-com-saved-new" value="">
+                        <label class="form-check-label" for="pay-com-saved-new">{{ 'payCom.checkout.newMethod'|trans|sw_sanitize }}</label>
+                    </div>
+                </fieldset>
+            {% endif %}
+
+            <div class="pay-com-form">
+                {% if payComOwnOption %}
+                    {% if payComMethod in ['applepay', 'googlepay'] %}
+                        {# Its button pays instead of "Submit order". #}
+                        <p class="pay-com-wallet-hint small text-muted mb-2">{{ 'payCom.checkout.walletHint'|trans|sw_sanitize }}</p>
+                        <div id="pay-com-wallet-{{ payComMethod }}" class="pay-com-wallet-option mb-3"></div>
+                    {% elseif payComMethod == 'other' %}
+                        <div id="pay-com-methods" class="pay-com-methods" hidden></div>
+                    {% else %}
+                        <p class="pay-com-method-notice" hidden></p>
+                        {#
+                         # The method's own inputs (a BLIK code, a bank), when it needs any: the script
+                         # draws them from Pay.com's description. They belong to no form: Shopware never
+                         # posts them, they go to Pay.com's SDK only.
+                         #}
+                        <div id="pay-com-method-fields-{{ payComMethod }}" class="pay-com-method-fields-box"></div>
+                    {% endif %}
+                {% else %}
+                    {# Labels above the boxes, as on Shopware's forms; each box takes the theme input's look (base.scss). #}
+                    <div id="pay-com-card" class="pay-com-card mb-3" hidden>
+                        <div class="form-group">
+                            <label class="form-label" id="pay-com-card-number-label">{{ 'payCom.checkout.cardNumber'|trans|sw_sanitize }}</label>
+                            <div id="pay-com-card-number" class="pay-com-card-input" aria-labelledby="pay-com-card-number-label"></div>
+                            <div class="invalid-feedback d-block" data-pay-com-field-error="number" aria-live="polite"></div>
+                        </div>
+                        <div class="row g-2 mt-1">
+                            <div class="form-group col-6">
+                                <label class="form-label" id="pay-com-card-expiry-label">{{ 'payCom.checkout.cardExpiry'|trans|sw_sanitize }}</label>
+                                <div id="pay-com-card-expiry" class="pay-com-card-input" aria-labelledby="pay-com-card-expiry-label"></div>
+                                <div class="invalid-feedback d-block" data-pay-com-field-error="expiry" aria-live="polite"></div>
+                            </div>
+                            <div class="form-group col-6">
+                                <label class="form-label" id="pay-com-card-cvv-label">{{ 'payCom.checkout.cardCvc'|trans|sw_sanitize }}</label>
+                                <div id="pay-com-card-cvv" class="pay-com-card-input" aria-labelledby="pay-com-card-cvv-label"></div>
+                                <div class="invalid-feedback d-block" data-pay-com-field-error="cvv" aria-live="polite"></div>
+                            </div>
+                        </div>
+                    </div>
+                    {% if not payComSeparate %}
+                        <div id="pay-com-methods" class="pay-com-methods"></div>
+                        {# The picked wallet's button: it pays instead of "Submit order". #}
+                        <div id="pay-com-wallets" class="pay-com-wallets mt-3" hidden></div>
+                    {% endif %}
+                {% endif %}
+                <div id="pay-com-dropin" class="pay-com-dropin"></div>
+            </div>
+
+            {#
+             # The card frames copy this input's font, colour, size and padding, and their boxes its
+             # border, corners, background and height: a theme text input (.form-control), since the
+             # confirm and pay pages have none of their own.
+             #}
+            <input class="form-control pay-com-style-probe" aria-hidden="true" tabindex="-1"
+                   style="position:absolute;left:-10000px;top:auto;width:200px" readonly>
+
+            <div class="pay-com-error alert alert-danger mt-3" role="alert" hidden></div>
+
+            {% if payComOptions.mode == 'order' %}
+                <div class="d-grid mt-3">
+                    <button type="button" class="btn btn-primary btn-lg pay-com-pay-button">
+                        {{ 'payCom.checkout.payNow'|trans|sw_sanitize }}
+                    </button>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

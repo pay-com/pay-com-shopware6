@@ -1,0 +1,12 @@
+{% sw_extends '@Storefront/storefront/page/account/sidebar.html.twig' %}
+
+{% block page_account_sidebar_link_orders %}
+    {{ parent() }}
+    {% if context.customer and not context.customer.guest and config('PayDotComPayments.config.savedCards') is not same as(false) %}
+        <a href="{{ path('frontend.pay-com.account.cards') }}"
+           title="{{ 'payCom.cards.title'|trans|striptags }}"
+           class="list-group-item list-group-item-action account-aside-item{% if activeRoute starts with('frontend.pay-com.account.cards') %} is-active{% endif %}">
+            {{ 'payCom.cards.title'|trans|sw_sanitize }}
+        </a>
+    {% endif %}
+{% endblock %}

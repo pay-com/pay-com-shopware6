@@ -1,0 +1,7 @@
+{% sw_extends '@Storefront/storefront/page/checkout/address/index.html.twig' %}
+
+{# Express checkout on the checkout's sign-in and registration step, above the shopper's details. #}
+{% block page_checkout_address_login_toggle %}
+    {% sw_include '@PayDotComPayments/storefront/component/pay-com/express-buttons.html.twig' with { payComPlace: 'checkout' } %}
+    {{ parent() }}
+{% endblock %}

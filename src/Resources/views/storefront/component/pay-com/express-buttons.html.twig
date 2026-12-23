@@ -1,0 +1,31 @@
+{# Apple Pay and Google Pay for this place (payComPlace: product, cart, offCanvas or checkout), where the page has their options. #}
+{% set payComExpress = page.extensions.payComExpress ?? null %}
+{% if payComExpress and payComExpress.place == payComPlace %}
+    {% set payComTos = config('core.basicInformation.tosPage') %}
+    {% set payComExpressOptions = payComExpress.options|merge({
+        messages: {
+            noShipping: 'payCom.express.noShipping'|trans|striptags,
+            failed: 'payCom.checkout.failed'|trans|striptags,
+            orderFailed: 'payCom.express.orderFailed'|trans|striptags,
+            chooseOptions: 'payCom.express.chooseOptions'|trans|striptags
+        }
+    }) %}
+    <div class="pay-com-express pay-com-express-{{ payComPlace|lower }}{% if payComPlace == 'checkout' %} mb-4{% else %} mt-2{% endif %}"
+         data-pay-com-express="{{ payComPlace }}"
+         data-pay-com-express-options="{{ payComExpressOptions|json_encode|e('html_attr') }}"
+         hidden>
+        {% if payComPlace == 'checkout' %}
+            <p class="pay-com-express-title fw-bold mb-2">{{ 'payCom.express.checkoutTitle'|trans|sw_sanitize }}</p>
+        {% endif %}
+        <div class="pay-com-express-buttons"></div>
+        {% if payComTos %}
+            <p class="pay-com-express-terms small text-muted mt-1 mb-0">{{ 'payCom.express.terms'|trans({ '%url%': path('frontend.cms.page', { id: payComTos }) })|raw }}</p>
+        {% endif %}
+        <div class="pay-com-express-error alert alert-danger mt-2 mb-0" role="alert" hidden></div>
+        {% if payComPlace == 'checkout' %}
+            <p class="pay-com-express-or text-center text-muted mt-3 mb-0">
+                {{ (payComExpress.step == 'register' ? 'payCom.express.orDetails' : 'payCom.express.orBelow')|trans|sw_sanitize }}
+            </p>
+        {% endif %}
+    </div>
+{% endif %}

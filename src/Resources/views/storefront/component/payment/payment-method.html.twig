@@ -1,0 +1,16 @@
+{% sw_extends '@Storefront/storefront/component/payment/payment-method.html.twig' %}
+
+{#
+ # A Pay.com method's own payment method shows the method's logo (the plugin's copy of commerce-checkout's
+ # logos, named by CheckoutPageSubscriber) unless the merchant gave it a logo of their own in
+ # Settings > Payment methods.
+ #}
+{% block component_payment_method_image %}
+    {% set payComLogo = page.extensions.payComLogos is defined ? (page.extensions.payComLogos[payment.id] ?? null) : null %}
+    {% if payComLogo and not payment.media %}
+        <img src="{{ asset('bundles/paydotcompayments/logos/' ~ payComLogo ~ '.svg', 'asset') }}"
+             class="payment-method-image pay-com-method-logo" alt="" loading="lazy">
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

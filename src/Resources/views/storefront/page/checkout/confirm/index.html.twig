@@ -1,0 +1,22 @@
+{% sw_extends '@Storefront/storefront/page/checkout/confirm/index.html.twig' %}
+
+{# Express checkout at the top of the confirm page, above the shopper's details. #}
+{% block page_checkout_confirm_tos %}
+    {% sw_include '@PayDotComPayments/storefront/component/pay-com/express-buttons.html.twig' with { payComPlace: 'checkout' } %}
+    {{ parent() }}
+{% endblock %}
+
+{% block page_checkout_confirm_payment_shipping %}
+    {{ parent() }}
+    {% if page.extensions.payCom is defined %}
+        {% if page.extensions.payCom.options.mode == 'options' %}
+            {# Another method is picked: the script only asks the cart's session which of Pay.com's options to keep. #}
+            <div class="pay-com-options" data-pay-com-checkout="true"
+                 data-pay-com-checkout-options="{{ page.extensions.payCom.options|merge({ logos: asset('bundles/paydotcompayments/logos', 'asset') })|json_encode }}" hidden></div>
+        {% else %}
+            {% sw_include '@PayDotComPayments/storefront/component/pay-com/payment-form.html.twig' with {
+                payComOptions: page.extensions.payCom.options
+            } %}
+        {% endif %}
+    {% endif %}
+{% endblock %}

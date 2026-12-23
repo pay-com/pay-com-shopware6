@@ -1,0 +1,16 @@
+{
+  "base": "/bundles/paydotcompayments/administration/",
+  "entryPoints": {
+    "pay-dot-com-payments": {
+      "css": [],
+      "dynamic": [],
+      "js": ["/bundles/paydotcompayments/administration/assets/pay-dot-com-payments.js"],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": ["7.0.0", 7, 0, 0],
+  "viteServer": null
+}

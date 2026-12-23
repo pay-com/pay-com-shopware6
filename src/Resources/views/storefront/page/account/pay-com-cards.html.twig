@@ -1,0 +1,32 @@
+{% sw_extends '@Storefront/storefront/page/account/_page.html.twig' %}
+
+{% block page_account_main_content %}
+    <div class="account-pay-com-cards">
+        <h1 class="account-welcome h2">{{ 'payCom.cards.title'|trans|sw_sanitize }}</h1>
+        {% if payComCards is empty %}
+            <p>{{ 'payCom.cards.none'|trans|sw_sanitize }}</p>
+        {% else %}
+            <ul class="list-unstyled">
+                {% for card in payComCards %}
+                    <li class="d-flex align-items-center justify-content-between border-bottom py-2">
+                        <span>{{ card.brand|capitalize }} •••• {{ card.last4 }}
+                            {% if card.expMonth and card.expYear %}({{ '%02d'|format(card.expMonth) }}/{{ card.expYear }}){% endif %}</span>
+                        <form method="post" action="{{ path('frontend.pay-com.account.cards.delete', { id: card.id }) }}">
+                            <button type="submit" class="btn btn-light btn-sm">{{ 'payCom.cards.delete'|trans|sw_sanitize }}</button>
+                        </form>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <h2 class="h4 mt-4">{{ 'payCom.cards.add'|trans|sw_sanitize }}</h2>
+        <div class="pay-com-add-card" data-pay-com-add-card="true" data-pay-com-add-card-options="{{ payComAddOptions|merge({ messages: {
+                failed: 'payCom.cards.notSaved'|trans|striptags,
+                unavailable: 'payCom.checkout.unavailable'|trans|striptags
+            } })|json_encode }}">
+            <div id="pay-com-add-card-dropin"></div>
+            <div class="pay-com-error alert alert-danger mt-3" role="alert" hidden></div>
+            <button type="button" class="btn btn-primary mt-3 pay-com-save-card" disabled>{{ 'payCom.cards.save'|trans|sw_sanitize }}</button>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,132 @@
+/*
+ * Pay.com's storefront styles, compiled into the shop's theme with Bootstrap's variables in scope.
+ *
+ * Card fields: each input's container is a box like the theme's own inputs. Once the card fields
+ * mount, commerce-checkout copies the border, corners, background and height of the theme's input
+ * (inheritStyleFrom, .pay-com-style-probe: a .form-control) onto it, and the Pay.com frame inside
+ * draws only the text. Until then, and for the focus and error states, the theme's input variables
+ * draw it. Labels sit above the box, as on Shopware's own forms.
+ */
+.pay-com-card-input {
+    display: block;
+    box-sizing: border-box;
+    min-height: $input-height;
+    padding: 0;
+    overflow: hidden;
+    background-color: $input-bg;
+    border: $input-border-width solid $input-border-color;
+    border-radius: $input-border-radius;
+    transition: $input-transition;
+
+    iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+
+    // The inline border colour commerce-checkout copied would win over the theme's focus and error colours.
+    &.pay-com-field--focused {
+        border-color: $input-focus-border-color !important;
+        box-shadow: $input-focus-box-shadow;
+    }
+
+    &.pay-com-field--invalid {
+        border-color: $form-feedback-invalid-color !important;
+    }
+}
+
+.pay-com-card [data-pay-com-field-error]:empty {
+    display: none !important;
+}
+
+/* Method logos: an SVG has no size of its own, so each is the height of a payment badge. */
+.pay-com-method-logo,
+.pay-com-methods__logo {
+    display: inline-block;
+    width: auto;
+    height: 24px;
+    max-width: 80px;
+    vertical-align: middle;
+}
+
+.pay-com-method-logo {
+    margin-right: 0.5rem;
+}
+
+.pay-com-methods__logo {
+    margin-left: 0.5rem;
+}
+
+.pay-com-methods__list {
+    padding: 0;
+    margin: 0 0 0.75rem;
+    list-style: none;
+}
+
+.pay-com-methods__item + .pay-com-methods__item {
+    margin-top: 0.5rem;
+}
+
+/* Express checkout at the top of the checkout: commerce-checkout puts the buttons side by side. */
+.pay-com-express-checkout .pay-com-express-buttons {
+    max-width: 640px;
+}
+
+/*
+ * A payment method's own inputs (a BLIK code, a bank), which commerce-checkout draws in the method's own
+ * option (.pay-com-method-fields-box) or under the list of methods. They carry the theme's form
+ * classes (form-group, form-label, form-control, form-select, form-text, invalid-feedback: the
+ * script's methodFieldClasses); this lays them out and gives a wrong one the theme's error colour.
+ */
+.pay-com-method-fields-box:not(:empty),
+.pay-com-methods__fields:not(:empty) {
+    margin-top: 0.75rem;
+}
+
+.pay-com-method-field {
+    &:last-child {
+        margin-bottom: 0;
+    }
+
+    .pay-com-method-field__label {
+        display: block;
+    }
+
+    .pay-com-method-field__input,
+    .pay-com-method-field__select {
+        width: 100%;
+    }
+
+    .pay-com-method-field__description,
+    .pay-com-method-field__error {
+        margin-bottom: 0;
+    }
+
+    .pay-com-method-field__error:empty {
+        display: none !important;
+    }
+}
+
+.pay-com-method-field__group {
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+
+.pay-com-method-field__choice {
+    display: block;
+    cursor: pointer;
+}
+
+.pay-com-method-field--invalid {
+    .pay-com-method-field__input,
+    .pay-com-method-field__select {
+        border-color: $form-feedback-invalid-color;
+
+        &:focus {
+            border-color: $form-feedback-invalid-color;
+        }
+    }
+}

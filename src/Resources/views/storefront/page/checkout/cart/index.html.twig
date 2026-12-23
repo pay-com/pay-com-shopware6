@@ -1,0 +1,6 @@
+{% sw_extends '@Storefront/storefront/page/checkout/cart/index.html.twig' %}
+
+{% block page_checkout_cart_action_proceed %}
+    {{ parent() }}
+    {% sw_include '@PayDotComPayments/storefront/component/pay-com/express-buttons.html.twig' with { payComPlace: 'cart' } %}
+{% endblock %}

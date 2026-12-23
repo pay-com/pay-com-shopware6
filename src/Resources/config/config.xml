@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
+    <!--
+      Pay.com's settings, for all sales channels or one (Shopware's inheritance). Keys and webhook
+      secrets are not here: Connect with Pay.com (Settings > Pay.com) keeps them encrypted.
+    -->
+    <card>
+        <title>Payments</title>
+        <title lang="de-DE">Zahlungen</title>
+        <input-field type="bool">
+            <name>sandboxMode</name>
+            <label>Sandbox mode</label>
+            <label lang="de-DE">Sandbox-Modus</label>
+            <helpText>Orders are paid in the Pay.com sandbox, with its own key. Switch off to take live payments (needs a live key and HTTPS).</helpText>
+            <defaultValue>true</defaultValue>
+        </input-field>
+        <input-field type="single-select">
+            <name>captureMode</name>
+            <label>Capture</label>
+            <label lang="de-DE">Erfassung</label>
+            <options>
+                <option><id>automatic</id><name>Capture when the order is paid</name><name lang="de-DE">Bei Zahlung erfassen</name></option>
+                <option><id>manual</id><name>Authorize only, capture later</name><name lang="de-DE">Nur autorisieren, später erfassen</name></option>
+            </options>
+            <defaultValue>automatic</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>captureOnDelivery</name>
+            <label>Capture when the order ships</label>
+            <label lang="de-DE">Bei Versand erfassen</label>
+            <helpText>With "Authorize only": the delivery's "Shipped" status captures the authorization.</helpText>
+            <defaultValue>false</defaultValue>
+        </input-field>
+        <input-field type="text">
+            <name>referencePrefix</name>
+            <label>Reference prefix</label>
+            <label lang="de-DE">Referenz-Präfix</label>
+            <helpText>Put before the order number in Pay.com, for an account several shops share.</helpText>
+        </input-field>
+    </card>
+    <card>
+        <title>Checkout</title>
+        <input-field type="single-select">
+            <name>paymentForm</name>
+            <label>Payment form</label>
+            <label lang="de-DE">Zahlungsformular</label>
+            <options>
+                <option><id>fields</id><name>Card fields and the shop's list of methods</name><name lang="de-DE">Kartenfelder und Liste der Zahlungsarten</name></option>
+                <option><id>dropin</id><name>Pay.com's drop-in</name><name lang="de-DE">Drop-in von Pay.com</name></option>
+            </options>
+            <defaultValue>fields</defaultValue>
+            <helpText>If card fields can't be used, the drop-in shows instead. With card fields, methods that ask for extra details (a bank, a code) show those fields at checkout, and a method whose details the checkout can't ask for isn't listed. New cards are saved only in the customer's account or for subscriptions.</helpText>
+            <helpText lang="de-DE">Wenn Kartenfelder nicht möglich sind, erscheint das Drop-in. Mit Kartenfeldern zeigen Zahlungsarten, die weitere Angaben brauchen (eine Bank, ein Code), diese Felder im Checkout; eine Zahlungsart, deren Angaben der Checkout nicht abfragen kann, fehlt. Neue Karten werden nur im Kundenkonto oder für Abonnements gespeichert.</helpText>
+        </input-field>
+        <input-field type="single-select">
+            <name>methodsLayout</name>
+            <label>Payment methods at checkout</label>
+            <label lang="de-DE">Zahlungsarten im Checkout</label>
+            <options>
+                <option><id>separate</id><name>Each payment method is its own option</name><name lang="de-DE">Jede Zahlungsart als eigene Option</name></option>
+                <option><id>list</id><name>One option, with the payment methods listed inside it</name><name lang="de-DE">Eine Option, mit den Zahlungsarten darin</name></option>
+            </options>
+            <defaultValue>separate</defaultValue>
+            <helpText>With card fields. Each method of your Pay.com account becomes a Shopware payment method ("Credit or debit card", "PayPal", "Apple Pay", "Other payment methods"…) and shows only when your account offers it for the order. Rename, sort or switch them off under Settings > Payment methods.</helpText>
+            <helpText lang="de-DE">Mit Kartenfeldern. Jede Zahlungsart Ihres Pay.com-Kontos wird eine Shopware-Zahlungsart und erscheint nur, wenn Ihr Konto sie für die Bestellung anbietet. Umbenennen, sortieren oder abschalten unter Einstellungen > Zahlungsarten.</helpText>
+        </input-field>
+        <input-field type="bool">
+            <name>walletsInList</name>
+            <label>Offer Apple Pay and Google Pay as payment methods</label>
+            <label lang="de-DE">Apple Pay und Google Pay als Zahlungsarten anbieten</label>
+            <helpText>With card fields. While a shopper has one picked, its button takes the place of "Submit order" and pays with the details they entered at checkout.</helpText>
+            <helpText lang="de-DE">Mit Kartenfeldern. Solange eine davon gewählt ist, ersetzt ihr Button "Zahlungspflichtig bestellen" und zahlt mit den Angaben aus dem Checkout.</helpText>
+            <defaultValue>true</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>savedCards</name>
+            <label>Saved cards</label>
+            <label lang="de-DE">Gespeicherte Karten</label>
+            <helpText>Customers with an account can save cards in their account and pay with a saved card at checkout. With Pay.com's drop-in they can also save a new card while they pay; card fields don't offer that.</helpText>
+            <helpText lang="de-DE">Kunden mit Kundenkonto können Karten in ihrem Konto speichern und im Checkout mit einer gespeicherten Karte zahlen. Mit dem Drop-in von Pay.com können sie eine neue Karte auch beim Bezahlen speichern; Kartenfelder bieten das nicht.</helpText>
+            <defaultValue>true</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>expressProduct</name>
+            <label>Apple Pay and Google Pay on product pages</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>expressCart</name>
+            <label>Apple Pay and Google Pay on the cart page</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>expressOffCanvas</name>
+            <label>Apple Pay and Google Pay in the off-canvas cart</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+        <input-field type="bool">
+            <name>expressCheckout</name>
+            <label>Apple Pay and Google Pay at the top of the checkout</label>
+            <label lang="de-DE">Apple Pay und Google Pay oben im Checkout</label>
+            <helpText>Above the shopper's details: on the checkout's sign-in and registration step, and at the top of the confirm page. The wallet collects the email, phone and addresses, and the order is placed from them.</helpText>
+            <helpText lang="de-DE">Über den Kundendaten: im Anmelde- und Registrierungsschritt und oben auf der Bestätigungsseite. Die Wallet liefert E-Mail, Telefon und Adressen, daraus entsteht die Bestellung.</helpText>
+            <defaultValue>true</defaultValue>
+        </input-field>
+        <input-field type="url">
+            <name>headlessReturnUrl</name>
+            <label>Headless return page</label>
+            <helpText>For a headless storefront: the page shoppers come back to after paying. It gets ?t=&lt;token&gt; and asks the Store API for the order's status.</helpText>
+        </input-field>
+    </card>
+    <card>
+        <title>Logs</title>
+        <input-field type="bool">
+            <name>debug</name>
+            <label>Debug log</label>
+            <helpText>Writes what the plugin does to var/log/pay_com_*.log, without card data, ids of saved cards or secrets.</helpText>
+            <defaultValue>false</defaultValue>
+        </input-field>
+    </card>
+</config>

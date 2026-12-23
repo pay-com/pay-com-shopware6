@@ -1,0 +1,9 @@
+{% sw_extends '@Storefront/storefront/base.html.twig' %}
+
+{% block base_content %}
+    <div class="container pay-com-pay-page py-4">
+        <h1 class="h3">{{ 'payCom.checkout.payOrder'|trans({ '%number%': payComOrder.orderNumber })|sw_sanitize }}</h1>
+        <p class="lead">{{ 'payCom.checkout.payTotal'|trans({ '%total%': payComTotal ~ ' ' ~ payComOptions.session.currency })|sw_sanitize }}</p>
+        {% sw_include '@PayDotComPayments/storefront/component/pay-com/payment-form.html.twig' with { payComOptions: payComOptions } %}
+    </div>
+{% endblock %}
